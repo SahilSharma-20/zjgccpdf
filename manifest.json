@@ -1,0 +1,186 @@
+{
+	"_version": "1.83.0",
+	"sap.app": {
+		"id": "jpf.zjindalpdf",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [
+				""
+			]
+		},
+		"applicationVersion": {
+			"version": "0.0.1"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"resources": "resources.json",
+		"sourceTemplate": {
+			"id": "@sap/generator-fiori:basic",
+			"version": "1.21.0"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": true,
+		"dependencies": {
+			"minUI5Version": "1.146.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "jpf.zjindalpdf.i18n.i18n",
+					"supportedLocales": [
+						""
+					]
+				}
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"rootView": {
+			"viewName": "jpf.zjindalpdf.view.App",
+			"type": "XML",
+			"id": "App",
+			"async": true
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"controlAggregation": "pages",
+				"controlId": "app",
+				"transition": "slide",
+				"type": "View",
+				"viewType": "XML",
+				"path": "jpf.zjindalpdf.view",
+				"async": true
+			},
+			"routes": [
+				{
+					"name": "home",
+					"pattern": "",
+					"target": "home"
+				},
+				{
+					"name": "merge",
+					"pattern": "merge",
+					"target": "merge"
+				},
+				{
+					"name": "compress",
+					"pattern": "compress",
+					"target": "compress"
+				},
+				{
+					"name": "pdfToWord",
+					"pattern": "pdf-to-word",
+					"target": "pdfToWord"
+				},
+				{
+					"name": "wordToPdf",
+					"pattern": "word-to-pdf",
+					"target": "wordToPdf"
+				},
+				{
+					"name": "pdfToExcel",
+					"pattern": "pdf-to-excel",
+					"target": "pdfToExcel"
+				},
+				{
+					"name": "excelToPdf",
+					"pattern": "excel-to-pdf",
+					"target": "excelToPdf"
+				},
+				{
+					"name": "pdfToJpg",
+					"pattern": "pdf-to-jpg",
+					"target": "pdfToJpg"
+				},
+				{
+					"name": "jpgToPdf",
+					"pattern": "jpg-to-pdf",
+					"target": "jpgToPdf"
+				},
+				{
+					"name": "ocr",
+					"pattern": "ocr",
+					"target": "ocr"
+				},
+				{
+					"name": "removeBg",
+					"pattern": "remove-bg",
+					"target": "removeBg"
+				}
+			],
+			"targets": {
+				"home": {
+					"viewName": "Home",
+					"viewId": "Home"
+				},
+				"merge": {
+					"viewName": "Merge",
+					"viewId": "Merge"
+				},
+				"compress": {
+					"viewName": "Compress",
+					"viewId": "Compress"
+				},
+				"pdfToWord": {
+					"viewName": "PdfToWord",
+					"viewId": "PdfToWord"
+				},
+				"wordToPdf": {
+					"viewName": "WordToPdf",
+					"viewId": "WordToPdf"
+				},
+				"pdfToExcel": {
+					"viewName": "PdfToExcel",
+					"viewId": "PdfToExcel"
+				},
+				"excelToPdf": {
+					"viewName": "ExcelToPdf",
+					"viewId": "ExcelToPdf"
+				},
+				"pdfToJpg": {
+					"viewName": "PdfToJpg",
+					"viewId": "PdfToJpg"
+				},
+				"jpgToPdf": {
+					"viewName": "JpgToPdf",
+					"viewId": "JpgToPdf"
+				},
+				"ocr": {
+					"viewName": "Ocr",
+					"viewId": "Ocr"
+				},
+				"removeBg": {
+					"viewName": "removeBg",
+					"viewId": "removeBg"
+				}
+			}
+		},
+		"flexBundle": false
+	}
+}

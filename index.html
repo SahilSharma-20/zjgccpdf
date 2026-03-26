@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>JindalPDF</title>
+    <base href="/zjgccpdf/">
+    <style>
+        html, body, body > div, #container, #container-uiarea {
+            height: 100%;
+            margin: 0;
+        }
+    </style>
+
+    <!-- ✅ SAP UI5 Bootstrap -->
+    <script
+        id="sap-ui-bootstrap"
+         src="https://ui5.sap.com/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-resource-roots='{
+            "jpf.zjindalpdf": "./"
+        }'
+        data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
+        data-sap-ui-compat-version="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-frame-options="trusted"
+    ></script>
+
+    <!-- ✅ PDF-LIB (for PDF operations) -->
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+    <!-- docx.js for proper Word file generation -->
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+
+    <!-- ✅ PDF.js (FIXED CONFIG) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // ✅ FIX 1: Worker (removes worker error)
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        // ✅ FIX 2: Remove font warning
+        pdfjsLib.GlobalWorkerOptions.standardFontDataUrl =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/";
+    </script>
+
+    <!-- ✅ OCR (Tesseract) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+     <!-- JSZip for multi-page ZIP download -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+    <!-- Already should have these -->
+<!-- pdfjsLib, Tesseract, docx, JSZip -->
+
+<!-- ADD THESE NEW ONES -->
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.7.1/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+
+<!-- Background Removal - runs fully in browser via ONNX/WASM -->
+<script src="https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/dist/background-removal.js"></script>
+</head>
+
+<body class="sapUiBody sapUiSizeCompact" id="content">
+
+    <!-- ✅ UI5 Component Container -->
+    <div
+        data-sap-ui-component
+        data-name="jpf.zjindalpdf"
+        data-id="container"
+        data-settings='{"id":"jpf.zjindalpdf"}'
+        data-handle-validation="true">
+    </div>
+
+</body>
+</html>

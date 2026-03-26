@@ -1,0 +1,129 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page showHeader="false" class="pageBg">
+        <content>
+
+            <!-- 🔴 NAVBAR -->
+            <HBox class="navbar" justifyContent="Start" alignItems="Center">
+
+                <HBox alignItems="Center">
+                    <Image src="images/jindal.png" class="logoImg" densityAware="false"/>
+                    <Text text="JindalPDF" class="logo"/>
+                </HBox>
+
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+
+            </HBox>
+
+            <!-- HERO -->
+            <VBox class="hero">
+                <Title text="Every tool you need to work with PDFs in one place" class="heroTitle"/>
+                <Text text="Every tool you need to use PDFs, at your fingertips. Secure internal usage only." class="heroSub"/>
+            </VBox>
+
+            <!-- GRID -->
+            <FlexBox wrap="Wrap" class="grid">
+
+    <GenericTile header="Merge PDF" press="onMergePress" class="card">
+        <TileContent>
+            <VBox alignItems="Start">
+                <core:Icon src="sap-icon://documents" class="icon red"/>
+                <Text text="Combine PDFs in the order you want"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="Compress PDF" press="onCompressPress" class="card">
+        <TileContent>
+            <VBox>
+                <core:Icon src="sap-icon://decline" class="icon green"/>
+                <Text text="Reduce file size while optimizing quality"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="PDF to Word" press="onPdfToWord" class="card">
+        <TileContent>
+            <VBox>
+                <core:Icon src="sap-icon://doc-attachment" class="icon blue"/>
+                <Text text="Convert PDF to DOCX"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="Word to PDF" press="onWordToPdf" class="card">
+        <TileContent>
+            <VBox>
+                <core:Icon src="sap-icon://document-text" class="icon blue"/>
+                <Text text="Convert DOCX to PDF"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="PDF to Excel" press="onPdfToExcel" class="card">
+        <TileContent>
+            <VBox>
+                <core:Icon src="sap-icon://excel-attachment" class="icon green"/>
+                <Text text="Extract tables to Excel"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="Excel to PDF" press="onExcelToPdf" class="card">
+        <TileContent>
+            <VBox>
+                <core:Icon src="sap-icon://excel-attachment" class="icon green"/>
+                <Text text="Convert XLSX to PDF"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="PDF to JPG" press="onPdfToJpg" class="card">
+        <TileContent>
+            <VBox>
+                <core:Icon src="sap-icon://attachment-photo" class="icon yellow"/>
+                <Text text="Export images from PDF"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="JPG to PDF" press="onJpgToPdf" class="card">
+        <TileContent>
+            <VBox>
+                <core:Icon src="sap-icon://add-photo" class="icon yellow"/>
+                <Text text="Convert images to PDF"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="OCR PDF" press="onOCR" class="card">
+        <TileContent>
+            <VBox>
+                <core:Icon src="sap-icon://search" class="icon purple"/>
+                <Text text="Extract text from scanned PDF"/>
+            </VBox>
+        </TileContent>
+    </GenericTile>
+
+    <GenericTile header="Remove Background" press="onremoveBg" class="card">
+    <TileContent>
+        <VBox>
+            <core:Icon src="sap-icon://picture" class="icon purple"/>
+            <Text text="Remove background from images"/>
+        </VBox>
+    </TileContent>
+</GenericTile>
+
+</FlexBox>
+        </content>
+    </Page>
+</mvc:View>

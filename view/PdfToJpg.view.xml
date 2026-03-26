@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.PdfToJpg"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="false">
+        <content>
+
+            <!-- NAVBAR -->
+            <HBox class="navbar" alignItems="Center">
+                <Image src="images/jindal.png" class="logoImg"/>
+                <Text text="JindalPDF" class="logo"/>
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+            </HBox>
+
+            <!-- UPLOAD SCREEN -->
+            <VBox id="uploadSection" class="uploadSection" alignItems="Center">
+                <Title text="PDF to JPG Converter" class="heroTitle"/>
+                <Text text="Convert each PDF page into a high-quality JPG image." class="heroSub"/>
+                <Button text="Select PDF file" class="uploadBtn" press="onSelectFile"/>
+                <Text text="or drop PDF here" class="dropText"/>
+            </VBox>
+
+            <!-- MAIN SCREEN -->
+            <HBox id="mainSection" visible="false" class="mainLayout">
+
+                <!-- LEFT: PREVIEW -->
+                <VBox class="leftPanel">
+                    <VBox id="canvasContainer" class="canvasWrapper"/>
+                    <Text id="fileName" class="fileName"/>
+                    <Text id="pageCount" class="pageCount"/>
+                </VBox>
+
+                <!-- RIGHT: OPTIONS -->
+                <VBox class="rightPanel">
+
+                    <Title text="PDF to JPG" class="rightPanelTitle"/>
+
+                    <!-- GOOD QUALITY -->
+                    <HBox class="optionBox" id="optGood" press="onSelectQuality" data-quality="good">
+                        <VBox class="optTextBlock">
+                            <Text text="Good Quality" class="optTitle"/>
+                            <Text text="Smaller file size, suitable for web use." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" id="tickGood"/>
+                    </HBox>
+
+                    <!-- HIGH QUALITY (default selected) -->
+                    <HBox class="optionBox optionSelected" id="optHigh" press="onSelectQuality" data-quality="high">
+                        <VBox class="optTextBlock">
+                            <Text text="High Quality" class="optTitle"/>
+                            <Text text="HD images, best for print and professional use." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon tickVisible" id="tickHigh"/>
+                    </HBox>
+
+                    <!-- SPACER -->
+                    <VBox class="rightPanelSpacer"/>
+
+                    <!-- CONVERT BUTTON -->
+                    <Button text="Convert to JPG" class="convertBtn" press="onConvert"/>
+
+                    <!-- LOADER -->
+                    <VBox id="loaderBox" visible="false" class="loaderBox">
+                        <BusyIndicator size="2rem"/>
+                        <Text text="Converting pages..." class="loaderText"/>
+                    </VBox>
+
+                </VBox>
+
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>

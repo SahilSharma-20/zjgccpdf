@@ -1,0 +1,82 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.PdfToWord"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="false">
+        <content>
+            <!-- NAVBAR -->
+            <HBox class="navbar" alignItems="Center">
+                <Image src="images/jindal.png" class="logoImg"/>
+                <Text text="JindalPDF" class="logo"/>
+
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+            </HBox>
+
+            <!-- UPLOAD SCREEN -->
+            <VBox id="uploadSection" class="uploadSection" alignItems="Center">
+                <Title text="PDF to WORD Converter" class="heroTitle"/>
+                <Text text="Convert your PDF to WORD documents with incredible accuracy." class="heroSub"/>
+                <Button text="Select PDF file" class="uploadBtn" press="onSelectFile"/>
+                <Text text="or drop PDF here" class="dropText"/>
+            </VBox>
+
+            <!-- MAIN SCREEN -->
+            <HBox id="mainSection" visible="false" class="mainLayout">
+
+                <!-- LEFT: PREVIEW -->
+                <VBox class="leftPanel">
+                    <VBox id="canvasContainer" class="canvasWrapper"/>
+                    <Text id="fileName" class="fileName"/>
+                </VBox>
+
+                <!-- RIGHT: OPTIONS -->
+                <VBox class="rightPanel">
+
+                    <Title text="PDF to Word" class="rightPanelTitle"/>
+
+                    <!-- NON OCR (selected by default) -->
+                    <HBox class="optionBox optionSelected" id="optNormal" press="onSelectMode" data-mode="normal">
+                        <VBox class="optTextBlock">
+                            <Text text="NO OCR" class="optTitle"/>
+                            <Text text="Convert PDFs with selectable text into editable Word files." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon tickVisible" id="tickNormal"/>
+                    </HBox>
+
+                    <!-- OCR -->
+                    <HBox class="optionBox" id="optOCR" press="onSelectMode" data-mode="ocr">
+                        <VBox class="optTextBlock">
+                            <HBox alignItems="Center">
+                                <Text text="OCR" class="optTitle"/>
+                                <Text text="Premium" class="premiumBadge"/>
+                            </HBox>
+                            <Text text="Convert scanned PDFs into editable Word files." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" id="tickOCR"/>
+                    </HBox>
+
+                    <!-- SPACER -->
+                    <VBox class="rightPanelSpacer"/>
+
+                    <!-- BUTTON -->
+                    <Button text="Convert to WORD" class="convertBtn" press="onConvert"/>
+
+                    <!-- LOADER -->
+                    <VBox id="loaderBox" visible="false" class="loaderBox">
+                        <BusyIndicator size="2rem"/>
+                        <Text text="Processing..."/>
+                    </VBox>
+
+                </VBox>
+
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>

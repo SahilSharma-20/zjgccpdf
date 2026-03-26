@@ -1,0 +1,63 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.Merge"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="false">
+        <content>
+
+            <!-- NAVBAR -->
+            <HBox class="navbar" alignItems="Center">
+                <Image src="images/jindal.png" class="logoImg"/>
+                <Text text="JindalPDF" class="logo"/>
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+            </HBox>
+
+            <!-- UPLOAD SCREEN -->
+            <VBox id="uploadSection" class="uploadSection" alignItems="Center">
+                <Title text="Merge PDF files" class="heroTitle"/>
+                <Text text="Combine PDFs in the order you want. Select 2 to 5 PDF files." class="heroSub"/>
+                <Button text="Select PDF files" class="uploadBtn" press="onSelectFiles"/>
+                <Text text="or drop PDFs here" class="dropText"/>
+            </VBox>
+
+            <!-- MAIN SCREEN -->
+            <HBox id="mainSection" visible="false" class="mainLayout">
+
+                <!-- LEFT: THUMBNAIL GRID -->
+                <VBox class="leftPanel">
+                    <VBox id="thumbnailGrid" class="thumbnailGrid"/>
+                </VBox>
+
+                <!-- RIGHT: OPTIONS -->
+                <VBox class="rightPanel">
+                    <Title text="Merge PDF" class="rightPanelTitle"/>
+
+                    <HBox class="mergeInfoBox">
+                        <core:Icon src="sap-icon://information" class="infoIcon"/>
+                        <Text text="Files will be merged in the order shown. Max 5 files allowed." class="infoText"/>
+                    </HBox>
+
+                    <Text id="fileCountText" class="fileCountText"/>
+
+                    <VBox class="rightPanelSpacer"/>
+
+                    <Button text="+ Add More Files" class="addMoreBtn" press="onAddMore"/>
+                    <Button text="Merge PDF" class="convertBtn" press="onMerge"/>
+
+                    <VBox id="loaderBox" visible="false" class="loaderBox">
+                        <BusyIndicator size="2rem"/>
+                        <Text text="Merging PDFs..."/>
+                    </VBox>
+                </VBox>
+
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>
