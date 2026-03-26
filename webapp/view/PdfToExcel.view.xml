@@ -1,0 +1,67 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.PdfToExcel"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="false">
+        <content>
+
+            <HBox class="navbar" alignItems="Center">
+                <Image src="images/jindal.png" class="logoImg"/>
+                <Text text="JindalPDF" class="logo"/>
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+            </HBox>
+
+            <VBox id="uploadSection" class="uploadSection" alignItems="Center">
+                <Title text="PDF to Excel Converter" class="heroTitle"/>
+                <Text text="Extract data from PDF and convert it into an Excel spreadsheet." class="heroSub"/>
+                <Button text="Select PDF file" class="uploadBtn" press="onSelectFile"/>
+                <Text text="or drop PDF here" class="dropText"/>
+            </VBox>
+
+            <HBox id="mainSection" visible="false" class="mainLayout">
+
+                <VBox class="leftPanel">
+                    <VBox id="canvasContainer" class="canvasWrapper"/>
+                    <Text id="fileName" class="fileName"/>
+                </VBox>
+
+                <VBox class="rightPanel">
+                    <Title text="PDF to Excel" class="rightPanelTitle"/>
+
+                    <HBox class="optionBox optionSelected" id="optTable" press="onSelectMode" data-mode="table">
+                        <VBox class="optTextBlock">
+                            <Text text="Table Extraction" class="optTitle"/>
+                            <Text text="Best for PDFs containing structured tables." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" id="tickTable"/>
+                    </HBox>
+
+                    <HBox class="optionBox" id="optText" press="onSelectMode" data-mode="text">
+                        <VBox class="optTextBlock">
+                            <Text text="Text Extraction" class="optTitle"/>
+                            <Text text="Extract all text content row by row." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" visible="false" id="tickText"/>
+                    </HBox>
+
+                    <VBox class="rightPanelSpacer"/>
+
+                    <Button text="Convert to Excel" class="convertBtn" press="onConvert"/>
+
+                    <VBox id="loaderBox" visible="false" class="loaderBox">
+                        <BusyIndicator size="2rem"/>
+                        <Text text="Extracting data..."/>
+                    </VBox>
+                </VBox>
+
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>

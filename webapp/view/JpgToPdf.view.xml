@@ -1,0 +1,70 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.JpgToPdf"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="false">
+        <content>
+
+            <HBox class="navbar" alignItems="Center">
+                <Image src="images/jindal.png" class="logoImg"/>
+                <Text text="JindalPDF" class="logo"/>
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+            </HBox>
+
+            <VBox id="uploadSection" class="uploadSection" alignItems="Center">
+                <Title text="JPG to PDF Converter" class="heroTitle"/>
+                <Text text="Convert JPG images to PDF in seconds. Multiple images supported." class="heroSub"/>
+                <Button text="Select JPG / PNG files" class="uploadBtn" press="onSelectFiles"/>
+                <Text text="or drop images here" class="dropText"/>
+            </VBox>
+
+            <HBox id="mainSection" visible="false" class="mainLayout">
+
+                <VBox class="leftPanel">
+                    <VBox id="canvasContainer" class="canvasWrapper"/>
+                    <Text id="fileName" class="fileName"/>
+                    <Text id="pageCount" class="pageCount"/>
+                </VBox>
+
+                <VBox class="rightPanel">
+                    <Title text="JPG to PDF" class="rightPanelTitle"/>
+
+                    <!-- A4 SIZE -->
+                    <HBox class="optionBox optionSelected" id="optA4" press="onSelectPageSize" data-size="a4">
+                        <VBox class="optTextBlock">
+                            <Text text="A4 Page" class="optTitle"/>
+                            <Text text="Fit images into standard A4 pages." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" id="tickA4"/>
+                    </HBox>
+
+                    <!-- ORIGINAL SIZE -->
+                    <HBox class="optionBox" id="optOriginal" press="onSelectPageSize" data-size="original">
+                        <VBox class="optTextBlock">
+                            <Text text="Original Size" class="optTitle"/>
+                            <Text text="Each page matches the image dimensions." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" visible="false" id="tickOriginal"/>
+                    </HBox>
+
+                    <VBox class="rightPanelSpacer"/>
+
+                    <Button text="Convert to PDF" class="convertBtn" press="onConvert"/>
+
+                    <VBox id="loaderBox" visible="false" class="loaderBox">
+                        <BusyIndicator size="2rem"/>
+                        <Text text="Creating PDF..."/>
+                    </VBox>
+                </VBox>
+
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>

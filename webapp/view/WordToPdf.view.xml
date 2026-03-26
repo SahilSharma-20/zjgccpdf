@@ -1,0 +1,67 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.WordToPdf"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="false">
+        <content>
+
+            <HBox class="navbar" alignItems="Center">
+                <Image src="images/jindal.png" class="logoImg"/>
+                <Text text="JindalPDF" class="logo"/>
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+            </HBox>
+
+            <VBox id="uploadSection" class="uploadSection" alignItems="Center">
+                <Title text="Word to PDF Converter" class="heroTitle"/>
+                <Text text="Convert your Word documents to PDF with preserved formatting." class="heroSub"/>
+                <Button text="Select Word file" class="uploadBtn" press="onSelectFile"/>
+                <Text text="or drop Word file here" class="dropText"/>
+            </VBox>
+
+            <HBox id="mainSection" visible="false" class="mainLayout">
+
+                <VBox class="leftPanel">
+                    <VBox id="canvasContainer" class="canvasWrapper"/>
+                    <Text id="fileName" class="fileName"/>
+                </VBox>
+
+                <VBox class="rightPanel">
+                    <Title text="Word to PDF" class="rightPanelTitle"/>
+
+                    <HBox class="optionBox optionSelected" id="optNormal" press="onSelectMode" data-mode="normal">
+                        <VBox class="optTextBlock">
+                            <Text text="Standard" class="optTitle"/>
+                            <Text text="Convert text content with clean formatting." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" id="tickNormal"/>
+                    </HBox>
+
+                    <HBox class="optionBox" id="optCompact" press="onSelectMode" data-mode="compact">
+                        <VBox class="optTextBlock">
+                            <Text text="Compact" class="optTitle"/>
+                            <Text text="Smaller font size, fits more content per page." class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" visible="false" id="tickCompact"/>
+                    </HBox>
+
+                    <VBox class="rightPanelSpacer"/>
+
+                    <Button text="Convert to PDF" class="convertBtn" press="onConvert"/>
+
+                    <VBox id="loaderBox" visible="false" class="loaderBox">
+                        <BusyIndicator size="2rem"/>
+                        <Text text="Converting..."/>
+                    </VBox>
+                </VBox>
+
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>

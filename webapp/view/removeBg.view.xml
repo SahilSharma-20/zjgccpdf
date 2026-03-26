@@ -1,0 +1,110 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.removeBg"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="false">
+        <content>
+
+            <!-- NAVBAR -->
+            <HBox class="navbar" alignItems="Center">
+                <Image src="images/jindal.png" class="logoImg"/>
+                <Text text="JindalPDF" class="logo"/>
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+            </HBox>
+
+            <!-- UPLOAD SCREEN -->
+            <VBox id="uploadSection" class="uploadSection" alignItems="Center">
+                <Title text="Remove Background" class="heroTitle"/>
+                <Text text="Remove background from any image instantly. Works on people, products, logos and more." class="heroSub"/>
+                <Button text="Select Image" class="uploadBtn" press="onSelectFile"/>
+                <Text text="Supports JPG and PNG" class="dropText"/>
+            </VBox>
+
+            <!-- MAIN SCREEN -->
+            <HBox id="mainSection" visible="false" class="mainLayout">
+
+                <!-- LEFT: BEFORE / AFTER PREVIEW -->
+                <VBox class="leftPanel">
+
+                    <!-- TABS ROW -->
+                    <HBox class="previewTabRow" id="previewTabRow">
+                        <Button text="Original" id="tabOriginal"
+                            class="previewTab previewTabActive"
+                            press="onShowOriginal"/>
+                        <Button text="Result" id="tabResult"
+                            class="previewTab"
+                            press="onShowResult"/>
+                    </HBox>
+
+                    <!-- ORIGINAL IMAGE -->
+                    <VBox id="originalView" class="previewImageBox">
+                        <VBox id="originalImgContainer" class="bgCheckerWrapper"/>
+                        <Text id="fileName" class="fileName"/>
+                    </VBox>
+
+                    <!-- RESULT IMAGE (hidden until processed) -->
+                    <VBox id="resultView" visible="false" class="previewImageBox">
+                        <VBox id="resultImgContainer" class="bgCheckerWrapper bgChecker"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- RIGHT: OPTIONS -->
+                <VBox class="rightPanel">
+
+                    <Title text="Remove Background" class="rightPanelTitle"/>
+
+                    <!-- AUTO (default) — REMOVE press and data-mode from HBox -->
+<HBox class="optionBox optionSelected" id="optAuto">
+    <VBox class="optTextBlock">
+        <Text text="Auto Detect" class="optTitle"/>
+        <Text text="Best for people, objects, products and logos." class="optDesc"/>
+    </VBox>
+    <core:Icon src="sap-icon://accept" class="tickIcon" id="tickAuto"/>
+</HBox>
+
+<!-- FOREGROUND ONLY — REMOVE press and data-mode from HBox -->
+<HBox class="optionBox" id="optForeground">
+    <VBox class="optTextBlock">
+        <Text text="Foreground Only" class="optTitle"/>
+        <Text text="Keeps main subject, removes all background." class="optDesc"/>
+    </VBox>
+    <core:Icon src="sap-icon://accept" class="tickIcon" visible="false" id="tickForeground"/>
+</HBox>
+
+<!-- INFO NOTE — REMOVE inline style, use CSS class instead -->
+<HBox class="mergeInfoBox infoBoxMargin">
+    <core:Icon src="sap-icon://information" class="infoIcon"/>
+    <Text text="Processing runs entirely in your browser. No image is uploaded to any server." class="infoText"/>
+</HBox>
+
+                    <VBox class="rightPanelSpacer"/>
+
+                    <!-- STATUS TEXT -->
+                    <Text id="statusText" text="" class="removeBgStatus"/>
+
+                    <!-- REMOVE BG BUTTON -->
+                    <Button id="removeBgBtn" text="Remove Background" class="convertBtn" press="onRemoveBg"/>
+
+                    <!-- DOWNLOAD BUTTON (hidden until done) -->
+                    <Button id="downloadBtn" text="Download PNG" class="downloadPngBtn" visible="false" press="onDownload"/>
+
+                    <!-- LOADER -->
+                    <VBox id="loaderBox" visible="false" class="loaderBox">
+                        <BusyIndicator size="2rem"/>
+                        <Text id="loaderText" text="Loading AI model... (first run may take ~10s)"/>
+                    </VBox>
+
+                </VBox>
+
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>

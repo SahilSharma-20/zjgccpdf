@@ -1,0 +1,88 @@
+<mvc:View
+    controllerName="jpf.zjindalpdf.controller.Compress"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page showHeader="false">
+        <content>
+
+            <!-- NAVBAR -->
+            <HBox class="navbar" alignItems="Center">
+                <Image src="images/jindal.png" class="logoImg"/>
+                <Text text="JindalPDF" class="logo"/>
+                <HBox class="navMenu">
+                    <Text text="MERGE PDF" class="navItem"/>
+                    <Text text="COMPRESS PDF" class="navItem"/>
+                    <Text text="CONVERT PDF" class="navItem"/>
+                    <Text text="ALL PDF TOOLS" class="navItem"/>
+                </HBox>
+            </HBox>
+
+            <!-- UPLOAD SCREEN -->
+            <VBox id="uploadSection" class="uploadSection" alignItems="Center">
+                <Title text="Compress PDF" class="heroTitle"/>
+                <Text text="Reduce PDF file size while maintaining good quality." class="heroSub"/>
+                <Button text="Select PDF file" class="uploadBtn" press="onSelectFile"/>
+                <Text text="or drop PDF here" class="dropText"/>
+            </VBox>
+
+            <!-- MAIN SCREEN -->
+            <HBox id="mainSection" visible="false" class="mainLayout">
+
+                <!-- LEFT: PREVIEW -->
+                <VBox class="leftPanel">
+                    <VBox id="canvasContainer" class="canvasWrapper"/>
+                    <Text id="fileName" class="fileName"/>
+                    <Text id="fileSizeText" class="pageCount"/>
+                </VBox>
+
+                <!-- RIGHT: OPTIONS -->
+                <VBox class="rightPanel">
+
+                    <Title text="Compression level" class="rightPanelTitle"/>
+
+                    <!-- EXTREME -->
+                    <HBox class="optionBox compressOption" id="optExtreme" press="onSelectLevel" data-level="extreme">
+                        <VBox class="optTextBlock">
+                            <Text text="EXTREME COMPRESSION" class="compressOptTitle compressRed"/>
+                            <Text text="Less quality, high compression" class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" visible="false" id="tickExtreme"/>
+                    </HBox>
+
+                    <!-- RECOMMENDED (default) -->
+                    <HBox class="optionBox compressOption optionSelected" id="optRecommended" press="onSelectLevel" data-level="recommended">
+                        <VBox class="optTextBlock">
+                            <Text text="RECOMMENDED COMPRESSION" class="compressOptTitle compressRed"/>
+                            <Text text="Good quality, good compression" class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" id="tickRecommended"/>
+                    </HBox>
+
+                    <!-- LESS -->
+                    <HBox class="optionBox compressOption" id="optLess" press="onSelectLevel" data-level="less">
+                        <VBox class="optTextBlock">
+                            <Text text="LESS COMPRESSION" class="compressOptTitle compressRed"/>
+                            <Text text="High quality, less compression" class="optDesc"/>
+                        </VBox>
+                        <core:Icon src="sap-icon://accept" class="tickIcon" visible="false" id="tickLess"/>
+                    </HBox>
+
+                    <VBox class="rightPanelSpacer"/>
+
+                    <!-- COMPRESS BUTTON -->
+                    <Button text="Compress PDF" class="convertBtn" press="onCompress"/>
+
+                    <!-- LOADER -->
+                    <VBox id="loaderBox" visible="false" class="loaderBox">
+                        <BusyIndicator size="2rem"/>
+                        <Text text="Compressing PDF..."/>
+                    </VBox>
+
+                </VBox>
+
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>
